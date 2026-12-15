@@ -1,5 +1,20 @@
 deployment:
-  replicas: 1
+  # Two controllers on different nodes, so the proxies keep a live xDS server when a node is lost.
+  # Leader election is on by default; the follower still serves xDS.
+  replicas: 2
+  pod:
+    topologySpreadConstraints:
+      # matchLabelKeys: during a rollout only pods of the same revision count, so the new pods spread between themselves.
+      - maxSkew: 1
+        topologyKey: kubernetes.io/hostname
+        whenUnsatisfiable: DoNotSchedule
+        matchLabelKeys:
+          - pod-template-hash
+        labelSelector:
+          matchLabels:
+            control-plane: envoy-gateway
+            app.kubernetes.io/name: gateway-helm
+            app.kubernetes.io/instance: envoy-gateway
   envoyGateway:
     resources:
       requests:
@@ -17,5 +32,7 @@ config:
       level:
         default: info
 createNamespace: false
+podDisruptionBudget:
+  minAvailable: 1
 topologyInjector:
   enabled: false
