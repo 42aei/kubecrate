@@ -11,7 +11,7 @@ webhook:
       values:
         - core-netbird-operator
 clusterSecretsPermissions:
-  # Does not narrow the RBAC: with netbirdAPI.keyFromSecret set, chart 0.9.0
+  # Does not narrow the RBAC: with netbirdAPI.keyFromSecret set, chart 0.10.0
   # still grants cluster-wide Secret access (see docs/netbird-operator.md).
   allowAllSecrets: false
 netbirdAPI:

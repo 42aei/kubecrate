@@ -2,7 +2,7 @@
 
 The NetBird operator is an optional platform service. It is not part of the Vanilla composition: `compositions/vanilla/entrypoint/` does not reconcile it, and a consumer that does not opt in gets no NetBird operator, CRDs, or GatewayClasses.
 
-The reusable base is `platform-services/netbird-operator/base/`. It installs chart `netbird-operator` version `0.9.0` from `oci://ghcr.io/netbirdio/helm-charts` into the `core-netbird-operator` namespace. The `HelmRelease` uses `install.crds: CreateReplace` and `upgrade.crds: CreateReplace`, and `install.remediation.retries: 3`.
+The reusable base is `platform-services/netbird-operator/base/`. It installs chart `netbird-operator` version `0.10.0` from `oci://ghcr.io/netbirdio/helm-charts` into the `core-netbird-operator` namespace. The `HelmRelease` uses `install.crds: CreateReplace` and `upgrade.crds: CreateReplace`, and `install.remediation.retries: 3`.
 
 ## Consumer contract
 
@@ -60,7 +60,7 @@ These are accepted costs of using the chart as it is:
 - The chart grants the operator cluster-wide Secret get/list/watch/create/update/patch/delete when `netbirdAPI.keyFromSecret` is set; `clusterSecretsPermissions.allowAllSecrets: false` does not narrow it.
 - Each `NetworkRouter` runs three privileged routing-peer pods (`NET_ADMIN`, `SYS_RESOURCE`, `SYS_ADMIN`), and each pod is a NetBird machine.
 - The API key belongs to an admin-role NetBird service user.
-- A routing-pod restart leaves a stale peer in NetBird.
+- A replaced routing peer shows as disconnected in NetBird until NetBird removes it by itself about 10 minutes later; it needs no manual cleanup.
 - There is no login per app.
 - Private access is plain HTTP.
 - NetBird Reverse Proxy is beta.
